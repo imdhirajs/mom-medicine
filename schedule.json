@@ -1,0 +1,82 @@
+{
+  "_comment": "Built from Dr. Aastha Gupta's prescription dated 14-10-2026 (6-month course). Meal/sleep-relative times from the Rx were converted to clock times using reasonable assumptions (7am before breakfast, 9am after breakfast, 2pm after lunch, 10pm before sleep) -- ADJUST these to match her actual routine before going live. Supplement doses (Centrum, Rosiflex, D3 Must) are grouped with core meds at 22:00; drop any entry below if you'd rather not call about it.",
+  "medicines": [
+    {
+      "name": "Thyronorm 25mcg (thyroid)",
+      "dosage": "1 tablet",
+      "time": "07:00",
+      "notes": "on an empty stomach with half a glass of water; nothing to eat for 3 hours before or 1 hour after",
+      "recurrence": {"type": "weekly", "days": ["Mon", "Tue", "Wed", "Thu", "Fri"]}
+    },
+    {
+      "name": "Thyronorm 25mcg (thyroid, weekend dose)",
+      "dosage": "2 tablets",
+      "time": "07:00",
+      "notes": "same empty-stomach instructions as the weekday dose -- this is the doctor-prescribed higher weekend dose, not an extra/make-up dose",
+      "recurrence": {"type": "weekly", "days": ["Sat", "Sun"]}
+    },
+    {
+      "name": "Sugar and BP check",
+      "dosage": "measurement, not a pill",
+      "time": "07:00",
+      "notes": "fasting blood sugar and blood pressure, log it in the chart per doctor's daily monitoring instruction",
+      "recurrence": {"type": "daily"}
+    },
+    {
+      "name": "Ignalis 100 (Sitagliptin, for blood sugar)",
+      "dosage": "1 tablet",
+      "time": "09:00",
+      "notes": "after breakfast",
+      "recurrence": {"type": "daily"}
+    },
+    {
+      "name": "Mitiheme (iron)",
+      "dosage": "3 tablets",
+      "time": "14:00",
+      "notes": "after lunch",
+      "recurrence": {"type": "daily"}
+    },
+    {
+      "name": "Febustat 20mg (Febuxostat, for uric acid)",
+      "dosage": "1 tablet",
+      "time": "14:00",
+      "notes": "after lunch",
+      "recurrence": {"type": "daily"}
+    },
+    {
+      "name": "Centrum 50+ (multivitamin)",
+      "dosage": "1 tablet",
+      "time": "22:00",
+      "notes": "before sleep",
+      "recurrence": {"type": "daily"}
+    },
+    {
+      "name": "Rosiflex Trio (joint support)",
+      "dosage": "1 tablet",
+      "time": "22:00",
+      "notes": "before sleep",
+      "recurrence": {"type": "daily"}
+    },
+    {
+      "name": "Ecosprin AV 75/10 (aspirin + atorvastatin)",
+      "dosage": "1 capsule",
+      "time": "22:00",
+      "notes": "before sleep, every alternate day",
+      "recurrence": {"type": "alternate", "anchor_date": "2026-10-14"}
+    },
+    {
+      "name": "Stanlip 145mg (Fenofibrate, cholesterol)",
+      "dosage": "1 tablet",
+      "time": "22:00",
+      "notes": "before sleep, every alternate day",
+      "recurrence": {"type": "alternate", "anchor_date": "2026-10-14"}
+    },
+    {
+      "name": "D3 Must 60K (Vitamin D)",
+      "dosage": "1 tablet",
+      "time": "22:00",
+      "notes": "before sleep, once a month",
+      "recurrence": {"type": "monthly", "day_of_month": 14}
+    }
+  ]
+}

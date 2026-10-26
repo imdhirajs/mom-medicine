@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Theme tokens ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fg: 241 245 249;
+  --bg: #05070b;
+  --glass-a: rgba(255, 255, 255, 0.1);
+  --glass-b: rgba(255, 255, 255, 0.04);
+  --glass-strong-a: rgba(255, 255, 255, 0.16);
+  --glass-strong-b: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-edge: rgba(255, 255, 255, 0.32);
+  --glass-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+  --blob-1: rgba(196, 242, 60, 0.22);
+  --blob-2: rgba(45, 212, 191, 0.26);
+  --blob-3: rgba(99, 102, 241, 0.26);
+  --title-from: #f8fafc;
+  --title-to: #b7f34a;
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --success-text: #c4f23c;
+  --danger-text: #ff8a6e;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --fg: 15 23 42;
+  --bg: #e9eff7;
+  --glass-a: rgba(255, 255, 255, 0.78);
+  --glass-b: rgba(255, 255, 255, 0.46);
+  --glass-strong-a: rgba(255, 255, 255, 0.92);
+  --glass-strong-b: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-edge: rgba(255, 255, 255, 1);
+  --glass-shadow: 0 24px 50px -26px rgba(30, 41, 99, 0.35);
+  --blob-1: rgba(163, 230, 53, 0.5);
+  --blob-2: rgba(45, 212, 191, 0.4);
+  --blob-3: rgba(129, 140, 248, 0.38);
+  --title-from: #0f172a;
+  --title-to: #0f9f78;
+  --chip-bg: rgba(15, 23, 42, 0.06);
+  --success-text: #0b7a4f;
+  --danger-text: #c2410c;
+}
+
+body {
+  background: var(--bg);
+  color: rgb(var(--fg));
+  transition: background-color 300ms ease;
+}
+
+/* Soft aurora behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vw 42vw at 8% 4%, var(--blob-1), transparent 70%),
+    radial-gradient(46vw 46vw at 92% 12%, var(--blob-3), transparent 70%),
+    radial-gradient(50vw 50vw at 60% 98%, var(--blob-2), transparent 70%);
+}
+
+/* ---------- Glass surfaces ---------- */
+.glass,
+.glass-strong {
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-edge);
+}
+.glass {
+  background: linear-gradient(140deg, var(--glass-a), var(--glass-b));
+}
+.glass-strong {
+  background: linear-gradient(140deg, var(--glass-strong-a), var(--glass-strong-b));
+}
+
+/* Glass pill button */
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(140deg, var(--glass-strong-a), var(--glass-b));
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+.btn-glass:hover {
+  background: linear-gradient(140deg, var(--glass-strong-a), var(--glass-strong-b));
+}
+.btn-glass:active {
+  transform: scale(0.97);
+}
+.btn-glass[aria-pressed="true"] {
+  background: linear-gradient(135deg, #d9fa66 0%, #a3e635 40%, #2dd4bf 100%);
+  color: #0b1014;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Brand gradient ---------- */
+.bg-brand {
+  background: linear-gradient(135deg, #d9fa66 0%, #a3e635 38%, #2dd4bf 100%);
+  color: #0b1014;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 22px 44px -22px rgba(45, 212, 191, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.bg-danger {
+  background: linear-gradient(135deg, #ff9a7a 0%, #ff6b4a 55%, #ff4f7b 100%);
+  color: #0b1014;
+}
+.bg-warn {
+  background: linear-gradient(135deg, #ffe08a 0%, #ffc247 100%);
+  color: #0b1014;
+}
+.text-title {
+  background: linear-gradient(120deg, var(--title-from) 10%, var(--title-to) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.chip {
+  background: var(--chip-bg);
+}
+
+/* Card with a round bite out of the top-right corner; the arrow button sits in the bite. */
+.notch {
+  -webkit-mask-image: radial-gradient(circle 54px at 100% 0, transparent 53px, #000 54px);
+  mask-image: radial-gradient(circle 54px at 100% 0, transparent 53px, #000 54px);
+}
+
+/* ---------- Motion (two moments: schedule fill, hero float) ---------- */
+@keyframes fill-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.fill-in {
+  transform-origin: left center;
+  animation: fill-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill-in,
+  .float {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+.scroll-hide {
+  scrollbar-width: none;
+}
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}

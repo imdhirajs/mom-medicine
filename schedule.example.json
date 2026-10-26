@@ -1,0 +1,23 @@
+{
+  "_comment": "Placeholder data -- replace with the real schedule. Send Claude the prescription photo and ask it to regenerate this file, or edit it by hand. time is 24h HH:MM in MOM_LANGUAGE's local timezone.",
+  "medicines": [
+    {
+      "name": "Metformin",
+      "dosage": "500mg, 1 tablet",
+      "time": "08:30",
+      "notes": "after breakfast"
+    },
+    {
+      "name": "Metformin",
+      "dosage": "500mg, 1 tablet",
+      "time": "20:30",
+      "notes": "after dinner"
+    },
+    {
+      "name": "Amlodipine",
+      "dosage": "5mg, 1 tablet",
+      "time": "08:30",
+      "notes": "for blood pressure, with breakfast dose"
+    }
+  ]
+}

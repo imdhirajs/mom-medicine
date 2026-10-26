@@ -1,0 +1,10 @@
+{
+  "framework": "nextjs",
+  "crons": [
+    { "path": "/api/cron?slot=07:00", "schedule": "30 1 * * *" },
+    { "path": "/api/cron?slot=09:00", "schedule": "30 3 * * *" },
+    { "path": "/api/cron?slot=14:00", "schedule": "30 8 * * *" },
+    { "path": "/api/cron?slot=22:00", "schedule": "30 16 * * *" },
+    { "path": "/api/retry", "schedule": "*/5 * * * *" }
+  ]
+}
