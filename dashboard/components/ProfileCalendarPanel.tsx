@@ -76,7 +76,7 @@ export function ProfileCalendarPanel({ calls, onSelectCall }: ProfileCalendarPan
             Subha Sarkar
           </h3>
           <p className="text-xs text-fg/50 font-medium mt-0.5">
-            62 Years • Mother
+            54 Years • Mother
           </p>
         </div>
       </div>

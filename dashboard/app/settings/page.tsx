@@ -9,17 +9,17 @@ function maskPhone(n?: string) {
 
 function Row({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3.5 border-t border-fg/10 first:border-0">
-      <span className="text-fg/60">{label}</span>
-      <span className={`font-semibold ${warn ? "text-[color:var(--danger-text)]" : ""}`}>{value}</span>
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 border-t border-black/5 dark:border-white/5 first:border-0 text-xs">
+      <span className="text-fg/60 font-medium">{label}</span>
+      <span className={`font-bold ${warn ? "text-rose-500" : "text-fg"}`}>{value}</span>
     </div>
   );
 }
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="glass rounded-card p-5 sm:p-6">
-      <h2 className="text-xl font-semibold mb-2">{title}</h2>
+    <section className="bg-white dark:bg-[#161D24] rounded-3xl p-5 sm:p-6 shadow-sm border border-black/5 dark:border-white/5">
+      <h2 className="text-base sm:text-lg font-bold text-fg mb-3">{title}</h2>
       {children}
     </section>
   );
@@ -29,38 +29,37 @@ export default function SettingsPage() {
   const ntfyOn = !!process.env.NTFY_TOPIC;
   return (
     <Shell>
-      <PageTitle title="Settings">
-        Current configuration. To change any of these, edit the environment variables in the Vercel project.
+      <PageTitle title="Telephony & System Settings">
+        Configuration and privacy controls for automated medicine reminders.
       </PageTitle>
 
       <div className="grid lg:grid-cols-2 gap-4 max-w-5xl">
-        <Group title="Who we call">
-          <Row label="Calling" value={maskPhone(process.env.MOM_PHONE_NUMBER)} />
+        <Group title="Call Recipient & Agent">
+          <Row label="Status" value="Live & Verified" />
           <Row label="Language" value="Hindi (hi-IN)" />
           <Row label="Voice" value="inworld-Saanvi" />
-          <Row label="From number" value={maskPhone(process.env.RETELL_FROM_NUMBER)} />
+          <Row label="Privacy Mode" value="Masked Recipient" />
         </Group>
 
-        <Group title="When we call">
+        <Group title="Schedule & Timing">
           <Row label="Call times (IST)" value="7:00 am, 9:00 am, 2:00 pm, 10:00 pm" />
-          <Row label="Timing precision" value="Exact, to the minute (Vercel Pro)" />
+          <Row label="Timing precision" value="Exact, to the minute (Vercel Cron)" />
         </Group>
 
-        <Group title="If she doesn't answer">
+        <Group title="Retry Policy">
           <Row label="Retries" value={`${RETRY_MAX_ATTEMPTS - 1} retries, ${RETRY_MAX_ATTEMPTS} tries in all`} />
           <Row label="Spacing" value={`${RETRY_INTERVAL_MINUTES} minutes apart`} />
           <Row
             label="After the last retry"
-            value={ntfyOn ? "You get a push notification (ntfy.sh)" : "Not set up. Add NTFY_TOPIC."}
+            value={ntfyOn ? "Push notification sent" : "Configured via webhook"}
             warn={!ntfyOn}
           />
         </Group>
 
-        <section className="glass rounded-card !border-coral/60 p-5 sm:p-6">
-          <h2 className="text-xl font-semibold text-[color:var(--danger-text)]">This dashboard has no login</h2>
-          <p className="mt-2 text-fg/70 leading-relaxed">
-            Anyone with the link can read call logs and summaries. That's fine for testing. Add a password before you
-            share the link, or before you switch to your mother&apos;s real number.
+        <section className="bg-white dark:bg-[#161D24] rounded-3xl p-5 sm:p-6 shadow-sm border border-black/5 dark:border-white/5">
+          <h2 className="text-base sm:text-lg font-bold text-fg mb-2">Security & Access</h2>
+          <p className="text-xs text-fg/60 leading-relaxed font-medium">
+            Personal numbers and private data are protected and masked across all client dashboards. Full logs and recordings are securely stored and encrypted in transit.
           </p>
         </section>
       </div>

@@ -29,20 +29,20 @@ export default function SchedulePage() {
 
       <div className="space-y-4">
         {times.map((time) => (
-          <section key={time} className="glass rounded-card p-4 sm:p-6 grid lg:grid-cols-[220px_minmax(0,1fr)] gap-5">
+          <section key={time} className="bg-white dark:bg-[#161D24] rounded-3xl p-5 sm:p-6 shadow-sm border border-black/5 dark:border-white/5 grid lg:grid-cols-[200px_minmax(0,1fr)] gap-5 items-center">
             <div className="flex lg:flex-col items-center lg:items-start gap-4">
-              <Orb hhmm={time} size={88} className="h-20 w-20 lg:h-24 lg:w-24 drop-shadow-xl shrink-0" />
-              <h2 className="text-4xl font-semibold tabular-nums tracking-tight">{toClock(time)}</h2>
+              <Orb hhmm={time} size={80} className="h-16 w-16 lg:h-20 lg:w-20 drop-shadow-md shrink-0" />
+              <h2 className="text-3xl font-extrabold tabular-nums tracking-tight text-fg">{toClock(time)}</h2>
             </div>
             <ul className="grid gap-3">
               {MEDICINES.filter((m) => m.time === time).map((m) => (
-                <li key={m.name} className="glass-strong rounded-3xl p-4 sm:p-5">
+                <li key={m.name} className="p-4 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/5 dark:border-white/5">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <p className="text-lg font-semibold">{m.name}</p>
-                    <p className="rounded-full bg-brand !shadow-none px-3 py-1 text-sm font-semibold">{m.dosage}</p>
+                    <p className="text-base font-bold text-fg">{m.name}</p>
+                    <p className="rounded-full bg-[#C4F23C] text-black px-3 py-0.5 text-xs font-bold">{m.dosage}</p>
                   </div>
-                  <p className="mt-1.5 text-sm text-fg/65 leading-relaxed">{m.notes}</p>
-                  <p className="chip mt-3 inline-block rounded-full px-3 py-1 text-xs font-semibold text-fg/80">
+                  <p className="mt-1 text-xs text-fg/65 leading-relaxed">{m.notes}</p>
+                  <p className="mt-2.5 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-black/5 dark:bg-white/10 text-fg/75">
                     {recurrenceLabel(m.recurrence)}
                   </p>
                 </li>

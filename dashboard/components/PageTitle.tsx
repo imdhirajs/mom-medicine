@@ -8,12 +8,21 @@ export function PageTitle({
   sample?: boolean;
 }) {
   return (
-    <div className="mt-8 sm:mt-10 mb-8">
+    <div className="mb-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-title text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.02] pb-1">{title}</h1>
-        {sample && <span className="bg-warn rounded-full px-3 py-1 text-xs font-semibold">Sample data</span>}
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">{title}</h1>
+        {sample && (
+          <span className="bg-amber-400/20 text-amber-500 border border-amber-500/30 rounded-full px-2.5 py-0.5 text-xs font-bold">
+            Sample data
+          </span>
+        )}
       </div>
-      {children && <div className="mt-3 max-w-2xl text-fg/65 leading-relaxed">{children}</div>}
+      {children && (
+        <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-fg/55 font-medium leading-relaxed">
+          {children}
+        </p>
+      )}
     </div>
   );
 }
+

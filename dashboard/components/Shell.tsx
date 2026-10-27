@@ -17,8 +17,6 @@ const NAV = [
   { label: "Dashboard", href: "/", icon: HomeIcon },
   { label: "Call History", href: "/history", icon: VideoIcon },
   { label: "Schedule", href: "/schedule", icon: CalendarIcon },
-  { label: "Telephony", href: "/settings", icon: PhoneIcon },
-  { label: "Profile", href: "/history", icon: UserIcon },
   { label: "Settings", href: "/settings", icon: GearIcon },
 ];
 
@@ -50,11 +48,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
           {/* Middle: Navigation Icons */}
           <nav aria-label="Main" className="flex md:flex-col items-center gap-2 sm:gap-3 my-auto">
-            {NAV.map((item, idx) => {
-              const active = isActive(pathname, item.href) && idx === 0; // Highlight dashboard if on home
+            {NAV.map((item) => {
+              const active = isActive(pathname, item.href);
               return (
                 <Link
-                  key={item.label + idx}
+                  key={item.label}
                   href={item.href}
                   title={item.label}
                   aria-label={item.label}

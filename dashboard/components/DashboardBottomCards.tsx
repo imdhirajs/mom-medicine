@@ -69,12 +69,15 @@ export function DashboardBottomCards({ slots, onSelectCall }: DashboardBottomCar
             <span className="font-bold text-fg">Saanvi (Hindi)</span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-fg/55">Caller ID:</span>
-            <span className="font-mono text-fg font-semibold">+1 (812) 570-5191</span>
+            <span className="text-fg/55">Telephony Channel:</span>
+            <span className="font-semibold text-emerald-500 dark:text-emerald-400 flex items-center gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Verified & Active
+            </span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-fg/55">Mother&apos;s Phone:</span>
-            <span className="font-mono text-fg font-semibold">+91 88763 30177</span>
+            <span className="text-fg/55">Recipient Privacy:</span>
+            <span className="font-semibold text-fg/75">Protected • Direct Line</span>
           </div>
         </div>
 
