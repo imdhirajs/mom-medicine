@@ -22,6 +22,8 @@ const IMAGES = {
   "orb-morning": `A glass sphere containing a sunrise: half a sun rising over a horizon line, warm amber to lime glow. ${STYLE}`,
   "orb-afternoon": `A glass sphere containing a bright round sun with soft rays, golden yellow to lime glow. ${STYLE}`,
   "orb-night": `A glass sphere containing a crescent moon and one small star, deep indigo to teal glow. ${STYLE}`,
+  "subha-avatar": "Close-up portrait of a kind, graceful Indian mother in her early 60s, wearing an elegant pastel sari, gentle warm smile, natural studio lighting, photorealistic, sharp focus, plain neutral background.",
+  "rx-shield": `A floating 3D glass medical prescription clipboard with glowing lime green and teal accents, and a medical cross shield. ${STYLE}`,
 };
 
 async function call(path, init) {

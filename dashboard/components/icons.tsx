@@ -154,10 +154,57 @@ export const RefreshIcon = ({ size = 20, className }: P) => (
   </svg>
 );
 
+export const UserIcon = ({ size = 20, className }: P) => (
+  <svg {...svg(size, className)}>
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" {...soft} />
+  </svg>
+);
+
+export const BellIcon = ({ size = 20, className }: P) => (
+  <svg {...svg(size, className)}>
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" {...soft} />
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+  </svg>
+);
+
+export const DropIcon = ({ size = 20, className }: P) => (
+  <svg {...svg(size, className)}>
+    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" {...soft} />
+  </svg>
+);
+
+export const FlameIcon = ({ size = 20, className }: P) => (
+  <svg {...svg(size, className)}>
+    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" {...soft} />
+  </svg>
+);
+
+export const HeartPulseIcon = ({ size = 20, className }: P) => (
+  <svg {...svg(size, className)}>
+    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" {...soft} />
+    <path d="M3.22 12H9.5l1.5-3 2 6.5 1.5-3.5h6.28" strokeWidth={2} />
+  </svg>
+);
+
+export const VideoIcon = ({ size = 20, className }: P) => (
+  <svg {...svg(size, className)}>
+    <rect x="2" y="4" width="14" height="16" rx="3" {...soft} />
+    <polygon points="22 7 16 12 22 17 22 7" fill="currentColor" fillOpacity={0.2} />
+  </svg>
+);
+
+export const ActivityIcon = ({ size = 20, className }: P) => (
+  <svg {...svg(size, className)}>
+    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+  </svg>
+);
+
 export function TimeOfDayIcon({ hhmm, size, className }: { hhmm: string; size?: number; className?: string }) {
   const h = parseInt(hhmm.slice(0, 2), 10);
   if (h < 10) return <SunriseIcon size={size} className={className} />;
   if (h < 18) return <SunIcon size={size} className={className} />;
   return <MoonIcon size={size} className={className} />;
 }
+
 

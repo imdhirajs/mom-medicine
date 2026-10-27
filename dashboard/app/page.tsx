@@ -1,7 +1,6 @@
 import Shell from "@/components/Shell";
-import { DashboardSummary } from "@/components/DashboardSummary";
-import { DashboardInteractiveView } from "@/components/DashboardInteractiveView";
-import { getAllCalls, isSampleData } from "@/lib/store";
+import { MockupDashboard } from "@/components/MockupDashboard";
+import { getAllCalls } from "@/lib/store";
 import { getTodaySlots } from "@/lib/slots";
 
 export const dynamic = "force-dynamic";
@@ -25,19 +24,13 @@ export default async function DashboardPage({
 
   return (
     <Shell>
-      {/* 1. Systematic Executive Overview */}
-      <DashboardSummary
-        slots={slots}
-        sample={isSampleData()}
-        stats={{ total, taken, missed, rate, missedToday }}
-      />
-
-      {/* 2 & 3. Interactive Tables (Today's Routine + Call Logs) connected to Audio Modal */}
-      <DashboardInteractiveView
+      <MockupDashboard
         slots={slots}
         calls={calls}
+        stats={{ total, taken, missed, rate, missedToday }}
         initialCallId={callParam}
       />
     </Shell>
   );
 }
+
